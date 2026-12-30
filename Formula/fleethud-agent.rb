@@ -1,11 +1,11 @@
 class FleethudAgent < Formula
   desc "Read-only telemetry collector and fleet hub for FleetHUD"
   homepage "https://fleethud.iglustar.io"
-  url "https://github.com/eeschimosu/fleethud.git",
+  url "https://github.com/eschimos/fleethud.git",
       revision: "693826bea0174892c00e3cfd106f05330e854edb"
   version "0.3.0"
   license "MIT"
-  head "https://github.com/eeschimosu/fleethud.git", branch: "main"
+  head "https://github.com/eschimos/fleethud.git", branch: "main"
 
   depends_on "go" => :build
 

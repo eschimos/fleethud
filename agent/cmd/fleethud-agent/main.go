@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/eeschimosu/fleethud/agent/internal/collector"
+	"github.com/eschimos/fleethud/agent/internal/collector"
 )
 
 func isLoopbackListenAddr(addr string) bool {

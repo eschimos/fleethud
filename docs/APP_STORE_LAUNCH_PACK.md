@@ -123,7 +123,7 @@ Optional deep-link test URLs on iOS (paste into Safari):
 Optional Remote Collector / Cloud Sync:
 Users who self-host the open-source read-only Go collector (fleethud-agent) or the optional Cloud Sync Console at https://fleethud.iglustar.io/console can enter their collector HTTPS URL and optional Keychain Bearer token in the Source tab. This is strictly optional and not required for core app functionality.
 
-FleetHUD is strictly read-only, executes no remote shell commands, and contains zero third-party analytics or tracking SDKs. Source code is publicly inspectable at https://github.com/eeschimosu/fleethud.
+FleetHUD is strictly read-only, executes no remote shell commands, and contains zero third-party analytics or tracking SDKs. Source code is publicly inspectable at https://github.com/eschimos/fleethud.
 ```
 
 ---

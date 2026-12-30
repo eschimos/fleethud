@@ -66,7 +66,7 @@ for (const viewport of VIEWPORTS) {
 
       // Take it home: the commands name the machines from above
       const steps = play.getByRole("list", { name: "Setup steps" });
-      await expect(steps).toContainText("brew tap eeschimosu/fleethud");
+      await expect(steps).toContainText("brew tap eschimos/fleethud");
       await expect(steps).toContainText("127.0.0.1:9420 render-box");
       await play.getByRole("button", { name: "Copy the whole setup" }).click();
       await expect(play.getByRole("button", { name: "Copied" })).toBeVisible();

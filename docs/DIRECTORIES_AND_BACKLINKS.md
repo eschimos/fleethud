@@ -21,7 +21,7 @@ Drafts and facts only. Nothing here has been submitted. Launch posts for Hacker 
 |---|---|
 | Name | FleetHUD |
 | Site | https://fleethud.iglustar.io |
-| Source | https://github.com/eeschimosu/fleethud |
+| Source | https://github.com/eschimos/fleethud |
 | Licence | MIT |
 | Price | Free |
 | Platforms | macOS 15 and iOS 18 for the apps, macOS and Linux for the collector |
@@ -43,7 +43,7 @@ The current description talks about a "service dashboard" and leaves out what is
 
 ```bash
 # Not run. Changes the public page of the repository.
-gh repo edit eeschimosu/fleethud \
+gh repo edit eschimos/fleethud \
   --description "Your machines, AI quotas and agent lanes in the Mac menu bar and on iPhone. Native Swift apps with a read-only Go collector." \
   --add-topic menubar-app,ios,widgetkit,golang,claude-code,codex,gpu-monitoring,tailscale,mcp-server
 ```
@@ -55,7 +55,7 @@ Repository: [`jaywcjlove/awesome-mac`](https://github.com/jaywcjlove/awesome-mac
 Section: **Menu Bar Tools**, in alphabetical order. The list already has close neighbours such as Agent Monitor and Tokenfield, so the entry says what they do not do: several machines.
 
 ```markdown
-* [FleetHUD](https://fleethud.iglustar.io) - Menu bar and iPhone monitor for several Macs and Linux machines, with CPU, memory, GPU, failed services, and Claude Code and Codex limits. [![][OSS]](https://github.com/eeschimosu/fleethud) ![][FREE] ![][NAT]
+* [FleetHUD](https://fleethud.iglustar.io) - Menu bar and iPhone monitor for several Macs and Linux machines, with CPU, memory, GPU, failed services, and Claude Code and Codex limits. [![][OSS]](https://github.com/eschimos/fleethud) ![][FREE] ![][NAT]
 ```
 
 **Pull request title:** Add FleetHUD to Menu Bar Tools

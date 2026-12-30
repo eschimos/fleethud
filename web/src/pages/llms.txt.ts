@@ -14,7 +14,7 @@ FleetHUD monitors Mac, Linux, and CI nodes in one glanceable instrument: CPU, RA
 ## Key Resources
 - [FleetHUD Overview & Interactive Cockpit](${siteUrl("/")}): Public page with an interactive demo fleet and WebMCP tools, light by default with a dark theme.
 - [Fleet Playground and Setup Generator](${siteUrl("/#playground")}): Build a simulated fleet, break it, then copy the Homebrew, Nix or SSH commands for the same machines. Agents get the same output from the MCP tool \`generate_fleet_setup\`.
-- [Source Code (MIT)](https://github.com/eeschimosu/fleethud): Apps, collector, site, Homebrew formula, Nix flake and SSH installer.
+- [Source Code (MIT)](https://github.com/eschimos/fleethud): Apps, collector, site, Homebrew formula, Nix flake and SSH installer.
 - [FleetHUD Cloud Sync Console](${siteUrl("/console")}): Better Auth + Passkey + Magic Link workspace backed by Cloudflare D1 for syncing hosts, alert rules, and SHA-256 Apple Keychain Bearer tokens.
 - [Privacy Policy](${siteUrl("/privacy")}): Zero third-party tracking, local-first Darwin and Go telemetry, and minimal opt-in Cloud Console retention.
 - [Terms of Use](${siteUrl("/terms")}): MIT License for the software, plus the rules for the optional hosted Cloud Console.

@@ -16,8 +16,8 @@ export interface SetupOptions {
   tailnet?: string;
 }
 
-const REPO = "https://github.com/eeschimosu/fleethud";
-const FORMULA = "eeschimosu/fleethud/fleethud-agent";
+const REPO = "https://github.com/eschimos/fleethud";
+const FORMULA = "eschimos/fleethud/fleethud-agent";
 const FIRST_TUNNEL_PORT = 9421;
 export const TAILNET_PLACEHOLDER = "your-tailnet.ts.net";
 
@@ -93,7 +93,7 @@ function brewSteps(spec: FleetSpec, connect: SetupStep[], json: string): SetupSt
     {
       title: "Install the collector",
       where: names(spec.machines),
-      code: `brew tap eeschimosu/fleethud ${REPO}\nbrew install ${FORMULA}\nbrew services start ${FORMULA}`,
+      code: `brew tap eschimos/fleethud ${REPO}\nbrew install ${FORMULA}\nbrew services start ${FORMULA}`,
     },
     ...connect,
     {
@@ -141,7 +141,7 @@ function nixSteps(spec: FleetSpec, others: Machine[], connect: SetupStep[], file
     {
       title: "Add the flake",
       where: "flake.nix",
-      code: `# inputs\nfleethud.url = "github:eeschimosu/fleethud";\n\n# modules\n${modules.join("\n")}`,
+      code: `# inputs\nfleethud.url = "github:eschimos/fleethud";\n\n# modules\n${modules.join("\n")}`,
     },
     ...(others.length > 0
       ? [

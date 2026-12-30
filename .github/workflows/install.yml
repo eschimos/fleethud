@@ -38,10 +38,10 @@ jobs:
             export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           fi
           git checkout -B main
-          brew tap eeschimosu/fleethud "$GITHUB_WORKSPACE"
-          brew install eeschimosu/fleethud/fleethud-agent
-      - run: brew test eeschimosu/fleethud/fleethud-agent
-      - run: brew style eeschimosu/fleethud/fleethud-agent
+          brew tap eschimos/fleethud "$GITHUB_WORKSPACE"
+          brew install eschimos/fleethud/fleethud-agent
+      - run: brew test eschimos/fleethud/fleethud-agent
+      - run: brew style eschimos/fleethud/fleethud-agent
 
   nix:
     name: Nix flake
@@ -92,6 +92,11 @@ jobs:
         with:
           go-version: "1.24"
           cache: false
-      # GOPROXY=direct, because the module proxy may still serve the previous commit
-      - run: GOPROXY=direct sh web/public/install.sh
+      # GOPROXY=direct, because the module proxy may still serve the previous commit.
+      # On PRs, install the PR head commit so changes to agent/ or its module path are tested.
+      - name: Run install.sh
+        env:
+          GOPROXY: direct
+          FLEETHUD_VERSION: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'latest' }}
+        run: sh web/public/install.sh
       - run: ~/.local/bin/fleethud-agent --version

@@ -11,7 +11,7 @@ export const OPENAPI_SPEC = {
       "API for FleetHUD — native Swift 6 macOS menu bar & iOS monitor for multi-machine AI coding fleets. Public discovery, health, and demo MCP tools are open; all tenant fleet endpoints strictly require Better Auth session cookies or SHA-256 Bearer tokens.",
     contact: {
       name: "FleetHUD",
-      url: "https://github.com/eeschimosu/fleethud",
+      url: "https://github.com/eschimos/fleethud",
     },
   },
   servers: [

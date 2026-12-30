@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a Security Vulnerability
-    url: https://github.com/eeschimosu/fleethud/security/advisories/new
+    url: https://github.com/eschimos/fleethud/security/advisories/new
     about: Please report security issues privately instead of opening a public issue.
   - name: Live Preview & Interactive Cockpit
     url: https://fleethud.iglustar.io
