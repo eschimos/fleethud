@@ -4,6 +4,7 @@
 set -eu
 
 BIN_DIR="${FLEETHUD_BIN_DIR:-$HOME/.local/bin}"
+VERSION="${FLEETHUD_VERSION:-latest}"
 
 if ! command -v go >/dev/null 2>&1; then
   echo "This script builds from source and needs Go 1.24 or later: https://go.dev/dl" >&2
@@ -14,7 +15,7 @@ fi
 
 mkdir -p "$BIN_DIR"
 echo "Building fleethud-agent into $BIN_DIR ..."
-GOBIN="$BIN_DIR" CGO_ENABLED=0 go install github.com/eschimos/fleethud/agent/cmd/fleethud-agent@latest
+GOBIN="$BIN_DIR" CGO_ENABLED=0 go install "github.com/eschimos/fleethud/agent/cmd/fleethud-agent@${VERSION}"
 
 case ":$PATH:" in
   *":$BIN_DIR:"*) echo "Done. Start it with: fleethud-agent" ;;
