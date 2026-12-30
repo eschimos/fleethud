@@ -63,12 +63,12 @@ Or install it. The [playground](https://fleethud.iglustar.io/#playground) writes
 
 ```bash
 # Homebrew, macOS or Linux. The formula lives in this repository.
-brew tap eeschimosu/fleethud https://github.com/eeschimosu/fleethud
-brew install eeschimosu/fleethud/fleethud-agent
-brew services start eeschimosu/fleethud/fleethud-agent
+brew tap eschimos/fleethud https://github.com/eschimos/fleethud
+brew install eschimos/fleethud/fleethud-agent
+brew services start eschimos/fleethud/fleethud-agent
 
 # Nix: run it once, or import nixosModules.default / darwinModules.default
-nix run github:eeschimosu/fleethud
+nix run github:eschimos/fleethud
 
 # Over SSH, to machines without Go, Homebrew or root
 scripts/ssh-install.sh gpu-01 build-02

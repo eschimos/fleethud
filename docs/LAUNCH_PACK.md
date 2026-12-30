@@ -4,7 +4,7 @@ Everything here is a draft. Nothing in this file has been posted, submitted, bou
 
 - Site: https://fleethud.iglustar.io
 - Playground: https://fleethud.iglustar.io/#playground
-- Source, MIT: https://github.com/eeschimosu/fleethud
+- Source, MIT: https://github.com/eschimos/fleethud
 - 30-day calendar and video scripts: [`SOCIAL_30D.json`](SOCIAL_30D.json)
 - Directories and awesome lists: [`DIRECTORIES_AND_BACKLINKS.md`](DIRECTORIES_AND_BACKLINKS.md)
 - App Store texts: [`APP_STORE_LAUNCH_PACK.md`](APP_STORE_LAUNCH_PACK.md)
@@ -153,7 +153,7 @@ The moderators recently announced rules for software posts, seen in a [mirror](h
 >
 > There is a playground that simulates a fleet in the browser and writes the setup commands: https://fleethud.iglustar.io/#playground
 >
-> Source, MIT: https://github.com/eeschimosu/fleethud
+> Source, MIT: https://github.com/eschimos/fleethud
 >
 > AI disclosure: much of the code was written with coding agents and reviewed by me. There are tests, and CI runs each install method on a clean machine.
 >
@@ -172,7 +172,7 @@ Secondary sources describe a [Friday-only rule for AI-assisted projects](https:/
 > It does not store history or send alerts to other services. If you need those, Netdata or Uptime Kuma is the better choice.
 >
 > Try it without installing: https://fleethud.iglustar.io/#playground
-> Source, MIT: https://github.com/eeschimosu/fleethud
+> Source, MIT: https://github.com/eschimos/fleethud
 >
 > AI disclosure: written with coding agents, reviewed and run by me.
 
@@ -186,7 +186,7 @@ Hold until there is a signed app to download. Current rules were not found, so a
 >
 > It is SwiftUI with `MenuBarExtra`, no Electron. It opens in light mode, with dark and automatic in settings. For this Mac it reads the system directly and installs nothing. For other machines it needs a small collector on each.
 >
-> Needs macOS 15. Download: [link to the release]. Source: https://github.com/eeschimosu/fleethud
+> Needs macOS 15. Download: [link to the release]. Source: https://github.com/eschimos/fleethud
 >
 > A paid App Store edition may come later. What is in the repository stays MIT.
 >

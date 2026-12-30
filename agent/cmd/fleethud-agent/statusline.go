@@ -9,7 +9,7 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/eeschimosu/fleethud/agent/internal/collector"
+	"github.com/eschimos/fleethud/agent/internal/collector"
 )
 
 // runClaudeStatusline is the command for Claude Code's "statusLine" setting. It must never break

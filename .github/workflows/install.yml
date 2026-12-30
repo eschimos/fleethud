@@ -38,10 +38,10 @@ jobs:
             export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           fi
           git checkout -B main
-          brew tap eeschimosu/fleethud "$GITHUB_WORKSPACE"
-          brew install eeschimosu/fleethud/fleethud-agent
-      - run: brew test eeschimosu/fleethud/fleethud-agent
-      - run: brew style eeschimosu/fleethud/fleethud-agent
+          brew tap eschimos/fleethud "$GITHUB_WORKSPACE"
+          brew install eschimos/fleethud/fleethud-agent
+      - run: brew test eschimos/fleethud/fleethud-agent
+      - run: brew style eschimos/fleethud/fleethud-agent
 
   nix:
     name: Nix flake
