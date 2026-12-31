@@ -124,8 +124,9 @@ function MachineCell({ machine, wide, removable, onRename, ...on }: MachineCellP
 
       {machine.online ? (
         <div
-          className="mt-4 grid gap-x-4"
-          style={{ gridTemplateColumns: `repeat(${vitals.length}, minmax(0, 1fr))` }}
+          className={`mt-4 grid grid-cols-2 gap-x-4 gap-y-3 ${
+            vitals.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"
+          }`}
         >
           {vitals.map((v) => (
             <div key={v.label}>
@@ -409,7 +410,7 @@ export default function FleetPlayground() {
             <div className="p-4 sm:p-5">
               <h3 className="strong">AI quotas</h3>
               {sim.accounts.length > 0 && (
-                <ul className="mt-4 grid grid-cols-3 gap-x-2 gap-y-5" aria-label="Quotas">
+                <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3" aria-label="Quotas">
                   {sim.accounts.map((account) => (
                     <QuotaRing key={account.id} account={account} />
                   ))}
