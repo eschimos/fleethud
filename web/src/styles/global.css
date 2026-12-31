@@ -111,6 +111,9 @@ body {
   top: 10px;
   left: 12px;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 10px 16px;
   border-radius: 10px;
   background-color: var(--accent);
@@ -195,7 +198,10 @@ pre.code {
 .nav-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
+  padding-inline: 4px;
   font-size: 0.9375rem;
   font-weight: 500;
   white-space: nowrap;
@@ -257,6 +263,11 @@ pre.code {
 
 .section-menu[open] .icon-close {
   display: block;
+}
+
+.section-menu:not([open]) .section-menu-panel,
+.section-menu-panel[hidden] {
+  display: none !important;
 }
 
 .section-menu-panel {
@@ -361,6 +372,12 @@ pre.code {
   text-underline-offset: 4px;
 }
 
+.text-link:not(p *, li *) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .text-link:hover {
   text-decoration-color: currentColor;
 }
@@ -375,7 +392,7 @@ pre.code {
 .segmented > button,
 .segmented > label {
   flex: 1 1 auto;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: 9px;
   font-size: var(--text-sm);
@@ -435,7 +452,9 @@ pre.code {
 .quiet-action {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 44px;
   min-height: 44px;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -908,7 +927,7 @@ main:focus {
 
 @media (pointer: coarse) {
   .text-link:not(p *, li *),
-  header a:not(.skip-link) {
+  header a:not(.skip-link):not(.section-menu-panel a) {
     display: inline-flex;
     min-height: 44px;
     align-items: center;

@@ -116,7 +116,7 @@ const JSON_LD = {
 
   <header id="site-header" class="site-header">
     <div class="wrap flex h-full items-center justify-between">
-      <a href="/" class="flex shrink-0 items-center gap-2.5 text-[var(--ink-1)] no-underline">
+      <a href="/" class="flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--ink-1)] no-underline">
         <img src="/favicon.svg" alt="" width="30" height="30" class="rounded-[7px]" />
         <span class="text-[1.25rem] font-extrabold tracking-[-0.035em]">FleetHUD</span>
       </a>
@@ -135,7 +135,7 @@ const JSON_LD = {
               <path class="icon-close" d="M6 6l12 12M18 6L6 18"></path>
             </svg>
           </summary>
-          <div class="section-menu-panel">
+          <div class="section-menu-panel" hidden inert>
             <div class="wrap">
               <a href="#playground">Playground</a>
               <a href="#night">How it works</a>
@@ -450,15 +450,30 @@ const JSON_LD = {
     window.addEventListener("scroll", updateHeader, { passive: true });
 
     const menu = document.getElementById("section-menu") as HTMLDetailsElement | null;
+    const menuPanel = menu?.querySelector<HTMLElement>(".section-menu-panel") ?? null;
+    const syncMenuPanel = () => {
+      if (!menu || !menuPanel) return;
+      menuPanel.hidden = !menu.open;
+      menuPanel.inert = !menu.open;
+    };
+    syncMenuPanel();
+    menu?.addEventListener("toggle", syncMenuPanel);
     menu?.addEventListener("click", (event) => {
-      if ((event.target as Element).closest("a")) menu.open = false;
+      if ((event.target as Element).closest("a")) {
+        menu.open = false;
+        syncMenuPanel();
+      }
     });
     document.addEventListener("click", (event) => {
-      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+      if (menu?.open && !menu.contains(event.target as Node)) {
+        menu.open = false;
+        syncMenuPanel();
+      }
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !menu?.open) return;
       menu.open = false;
+      syncMenuPanel();
       menu.querySelector("summary")?.focus();
     });
 
