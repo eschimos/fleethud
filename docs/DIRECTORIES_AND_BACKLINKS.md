@@ -20,13 +20,13 @@ Drafts and facts only. Nothing here has been submitted. Launch posts for Hacker 
 | Field | Value |
 |---|---|
 | Name | FleetHUD |
-| Site | https://fleethud.iglustar.io |
+| Site | https://fleethud.ichimlabs.com |
 | Source | https://github.com/eschimos/fleethud |
 | Licence | MIT |
 | Price | Free |
 | Platforms | macOS 15 and iOS 18 for the apps, macOS and Linux for the collector |
 | Built with | Swift 6 and SwiftUI, Go without dependencies, Astro and React on Cloudflare Workers |
-| Privacy | https://fleethud.iglustar.io/privacy |
+| Privacy | https://fleethud.ichimlabs.com/privacy |
 | Pictures | [`hero-light.webp`](../web/public/studio/hero-light.webp), [`hero-dark.webp`](../web/public/studio/hero-dark.webp), [`og-image.webp`](../assets/brand/og-image.webp). Generated desk, real interface, demo data |
 | Under 80 characters | Mac menu bar monitor for your machines and AI coding quotas |
 | Under 160 characters | See CPU, memory, GPU, failed services and AI quotas for all your machines in the Mac menu bar and on iPhone. Open source, with a read-only collector. |
@@ -55,7 +55,7 @@ Repository: [`jaywcjlove/awesome-mac`](https://github.com/jaywcjlove/awesome-mac
 Section: **Menu Bar Tools**, in alphabetical order. The list already has close neighbours such as Agent Monitor and Tokenfield, so the entry says what they do not do: several machines.
 
 ```markdown
-* [FleetHUD](https://fleethud.iglustar.io) - Menu bar and iPhone monitor for several Macs and Linux machines, with CPU, memory, GPU, failed services, and Claude Code and Codex limits. [![][OSS]](https://github.com/eschimos/fleethud) ![][FREE] ![][NAT]
+* [FleetHUD](https://fleethud.ichimlabs.com) - Menu bar and iPhone monitor for several Macs and Linux machines, with CPU, memory, GPU, failed services, and Claude Code and Codex limits. [![][OSS]](https://github.com/eschimos/fleethud) ![][FREE] ![][NAT]
 ```
 
 **Pull request title:** Add FleetHUD to Menu Bar Tools
@@ -106,7 +106,7 @@ Not possible yet, because a listing needs an app to download. MacUpdate's listin
 - **Name:** FleetHUD
 - **One line:** Mac menu bar monitor for your machines and AI coding quotas
 - **Tags:** monitoring, macOS, open source, AI
-- **Link:** https://fleethud.iglustar.io
+- **Link:** https://fleethud.ichimlabs.com
 
 > Build a pretend fleet on the site, break it, then copy the Homebrew, Nix or SSH setup for your real machines. The collector is a single Go binary that answers four GET paths. The Mac and iPhone apps are native Swift.
 
@@ -120,7 +120,7 @@ Not possible yet, because a listing needs an app to download. MacUpdate's listin
 
 | From | To |
 |---|---|
-| GitHub repository homepage field | https://fleethud.iglustar.io |
+| GitHub repository homepage field | https://fleethud.ichimlabs.com |
 | README | Site and playground |
 | Homebrew formula and Nix package `homepage` | Site |
 | `llms.txt`, OpenAPI and MCP manifest on the site | Repository, docs and tools |

@@ -20,7 +20,7 @@ buildGoModule rec {
   ];
   meta = {
     description = "Read-only telemetry collector and fleet hub for FleetHUD";
-    homepage = "https://fleethud.iglustar.io";
+    homepage = "https://fleethud.ichimlabs.com";
     license = lib.licenses.mit;
     mainProgram = "fleethud-agent";
   };

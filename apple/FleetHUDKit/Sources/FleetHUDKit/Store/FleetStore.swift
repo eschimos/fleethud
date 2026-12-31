@@ -34,7 +34,7 @@ private struct PersistedSource: Codable {
 @MainActor
 @Observable
 public final class FleetStore {
-    public static let defaultCollectorURL = "https://fleethud.iglustar.io/api/fleet/snapshot"
+    public static let defaultCollectorURL = "https://fleethud.ichimlabs.com/api/fleet/snapshot"
     private static let sourceDefaultsKey = "fleethud.source.v1"
     private static let collectorURLDefaultsKey = "fleethud.collectorURL.v1"
     private static let alertRulesDefaultsKey = "fleethud.alertRules.v1"

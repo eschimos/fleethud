@@ -55,8 +55,8 @@ export function createAuth(env: AuthRuntimeEnv, request: Request) {
         ? [
             originUrl.origin,
             ...extraOrigins,
-            "https://fleethud.iglustar.io",
-            "http://fleethud.iglustar.io",
+            "https://fleethud.ichimlabs.com",
+            "http://fleethud.ichimlabs.com",
             "http://127.0.0.1:4321",
             "http://localhost:4321",
             "http://127.0.0.1:8787",

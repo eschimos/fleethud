@@ -1,7 +1,7 @@
 export const SITE_URL = (
   import.meta.env.SITE_URL ||
   import.meta.env.PUBLIC_SITE_URL ||
-  "https://fleethud.iglustar.io"
+  "https://fleethud.ichimlabs.com"
 ).replace(/\/+$/, "");
 
 export function siteUrl(path = "/"): string {

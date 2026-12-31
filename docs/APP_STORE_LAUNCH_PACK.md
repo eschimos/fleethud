@@ -18,9 +18,9 @@
 | **Version / Build** | `0.3.0` (Build `2`) | Aligned across iOS, Widget, macOS |
 | **Age Rating** | `4+` (No objectionable content) | Clean |
 | **Pricing** | Open Core Free (or paid pro tier per release decision) | Configurable in ASC |
-| **Support URL** | `https://fleethud.iglustar.io` | Live (`HTTP 200`) |
-| **Marketing URL** | `https://fleethud.iglustar.io` | Live (`HTTP 200`) |
-| **Privacy Policy URL** | `https://fleethud.iglustar.io/privacy` | Live (`HTTP 200`) |
+| **Support URL** | `https://fleethud.ichimlabs.com` | Live (`HTTP 200`) |
+| **Marketing URL** | `https://fleethud.ichimlabs.com` | Live (`HTTP 200`) |
+| **Privacy Policy URL** | `https://fleethud.ichimlabs.com/privacy` | Live (`HTTP 200`) |
 | **Export Compliance** | `ITSAppUsesNonExemptEncryption = false` | Declared in iOS & macOS `Info.plist` |
 
 ### Keywords (98 / 100 characters)
@@ -121,7 +121,7 @@ Optional deep-link test URLs on iOS (paste into Safari):
 - fleethud://tab/quotas
 
 Optional Remote Collector / Cloud Sync:
-Users who self-host the open-source read-only Go collector (fleethud-agent) or the optional Cloud Sync Console at https://fleethud.iglustar.io/console can enter their collector HTTPS URL and optional Keychain Bearer token in the Source tab. This is strictly optional and not required for core app functionality.
+Users who self-host the open-source read-only Go collector (fleethud-agent) or the optional Cloud Sync Console at https://fleethud.ichimlabs.com/console can enter their collector HTTPS URL and optional Keychain Bearer token in the Source tab. This is strictly optional and not required for core app functionality.
 
 FleetHUD is strictly read-only, executes no remote shell commands, and contains zero third-party analytics or tracking SDKs. Source code is publicly inspectable at https://github.com/eschimos/fleethud.
 ```
