@@ -324,7 +324,7 @@ public struct FleetDashboardView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         ProSettingsSection(
                             name: "FleetHUD",
-                            site: URL(string: "https://fleethud.iglustar.io/#pro")!,
+                            site: URL(string: "https://fleethud.ichimlabs.com/#pro")!,
                             store: pro
                         )
                     }
@@ -400,11 +400,11 @@ public struct FleetDashboardView: View {
                     Text("Cloud Sync & collector endpoint")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(SiennaTheme.inkPrimary)
-                    Text("Connect to FleetHUD Cloud Console (`fleethud.iglustar.io/api/fleet/snapshot`) or to your own hub, for example `http://127.0.0.1:9420/v1/fleet`. Bearer tokens are stored in Apple Keychain.")
+                    Text("Connect to FleetHUD Cloud Console (`fleethud.ichimlabs.com/api/fleet/snapshot`) or to your own hub, for example `http://127.0.0.1:9420/v1/fleet`. Bearer tokens are stored in Apple Keychain.")
                         .font(.caption)
                         .foregroundStyle(SiennaTheme.inkSecondary)
 
-                    TextField("https://fleethud.iglustar.io/api/fleet/snapshot", text: $store.collectorURLText)
+                    TextField("https://fleethud.ichimlabs.com/api/fleet/snapshot", text: $store.collectorURLText)
                         .textFieldStyle(.plain)
                         .font(.footnote.monospaced())
                         .padding(10)

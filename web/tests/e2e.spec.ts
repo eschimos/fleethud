@@ -89,7 +89,7 @@ test.describe("FleetHUD Landing Page & Interactive Cockpit", () => {
 
     // Verify SEO canonical + SoftwareApplication & FAQPage JSON-LD
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    expect(canonical).toBe("https://fleethud.iglustar.io/");
+    expect(canonical).toBe("https://fleethud.ichimlabs.com/");
     const ldJsonText = await page.locator('script[type="application/ld+json"]').textContent();
     expect(ldJsonText).toContain("SoftwareApplication");
     expect(ldJsonText).toContain("FAQPage");
@@ -235,15 +235,15 @@ test.describe("FleetHUD Landing Page & Interactive Cockpit", () => {
   test("SEO/AEO endpoints, OpenAPI 3.1, and Streamable HTTP MCP work cleanly", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
-    expect(await robots.text()).toContain("Sitemap: https://fleethud.iglustar.io/sitemap.xml");
+    expect(await robots.text()).toContain("Sitemap: https://fleethud.ichimlabs.com/sitemap.xml");
 
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
     const sitemapText = await sitemap.text();
-    expect(sitemapText).toContain("https://fleethud.iglustar.io/");
-    expect(sitemapText).toContain("https://fleethud.iglustar.io/privacy");
+    expect(sitemapText).toContain("https://fleethud.ichimlabs.com/");
+    expect(sitemapText).toContain("https://fleethud.ichimlabs.com/privacy");
 
-    expect(sitemapText).toContain("https://fleethud.iglustar.io/terms");
+    expect(sitemapText).toContain("https://fleethud.ichimlabs.com/terms");
     const terms = await request.get("/terms");
     expect(terms.status()).toBe(200);
     expect(await terms.text()).toContain("Terms of Use");
@@ -251,7 +251,7 @@ test.describe("FleetHUD Landing Page & Interactive Cockpit", () => {
     const privacy = await request.get("/privacy");
     expect(privacy.status()).toBe(200);
     const privacyHtml = await privacy.text();
-    expect(privacyHtml).toContain("https://fleethud.iglustar.io/privacy");
+    expect(privacyHtml).toContain("https://fleethud.ichimlabs.com/privacy");
     expect(privacyHtml).toContain("zero third-party analytics");
 
     const llms = await request.get("/llms.txt");

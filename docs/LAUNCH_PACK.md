@@ -2,8 +2,8 @@
 
 Everything here is a draft. Nothing in this file has been posted, submitted, bought or registered. Last checked: 24 December 2026.
 
-- Site: https://fleethud.iglustar.io
-- Playground: https://fleethud.iglustar.io/#playground
+- Site: https://fleethud.ichimlabs.com
+- Playground: https://fleethud.ichimlabs.com/#playground
 - Source, MIT: https://github.com/eschimos/fleethud
 - 30-day calendar and video scripts: [`SOCIAL_30D.json`](SOCIAL_30D.json)
 - Directories and awesome lists: [`DIRECTORIES_AND_BACKLINKS.md`](DIRECTORIES_AND_BACKLINKS.md)
@@ -151,7 +151,7 @@ The moderators recently announced rules for software posts, seen in a [mirror](h
 >
 > It installs through Homebrew, a Nix flake or a script that copies it over SSH. There is a native Mac and iPhone app on top, but `curl` works just as well.
 >
-> There is a playground that simulates a fleet in the browser and writes the setup commands: https://fleethud.iglustar.io/#playground
+> There is a playground that simulates a fleet in the browser and writes the setup commands: https://fleethud.ichimlabs.com/#playground
 >
 > Source, MIT: https://github.com/eschimos/fleethud
 >
@@ -171,7 +171,7 @@ Secondary sources describe a [Friday-only rule for AI-assisted projects](https:/
 >
 > It does not store history or send alerts to other services. If you need those, Netdata or Uptime Kuma is the better choice.
 >
-> Try it without installing: https://fleethud.iglustar.io/#playground
+> Try it without installing: https://fleethud.ichimlabs.com/#playground
 > Source, MIT: https://github.com/eschimos/fleethud
 >
 > AI disclosure: written with coding agents, reviewed and run by me.
@@ -197,7 +197,7 @@ Hold until there is a signed app to download. Current rules were not found, so a
 - **Name:** FleetHUD
 - **Tagline** (55 of 60 characters): Watch your machines and AI quotas from the Mac menu bar
 - **Topics:** Mac, Developer Tools, Open Source
-- **Link:** https://fleethud.iglustar.io
+- **Link:** https://fleethud.ichimlabs.com
 - **Pricing:** Free
 
 **Description**

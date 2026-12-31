@@ -159,7 +159,7 @@ const videoArt = () =>
         <img src="${ICON}" style="width:148px; border-radius:34px">
         <h1 style="margin-top:44px; font-size:132px">FleetHUD</h1>
         <p style="margin-top:30px; font-size:40px; color:#45403a">Open source, for Mac and iPhone</p>
-        <p style="margin-top:54px; font-size:44px; font-weight:800; color:#9c3d22">fleethud.iglustar.io</p></div>`,
+        <p style="margin-top:54px; font-size:44px; font-weight:800; color:#9c3d22">fleethud.ichimlabs.com</p></div>`,
     ),
   ]);
 

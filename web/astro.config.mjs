@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import cspHashes from "./scripts/csp-hashes.mjs";
 
-const site = process.env.SITE_URL || "https://fleethud.iglustar.io";
+const site = process.env.SITE_URL || "https://fleethud.ichimlabs.com";
 
 export default defineConfig({
   site,

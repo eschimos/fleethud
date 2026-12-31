@@ -2,7 +2,7 @@
 
 **Native Swift 6 macOS menu-bar monitor, iOS app, WidgetKit companion, and zero-dependency Go read-only collector for multi-machine AI coding fleets.**
 
-[![Live Preview](https://img.shields.io/badge/Live%20Preview-fleethud.iglustar.io-B4492B?style=flat-square)](https://fleethud.iglustar.io)
+[![Live Preview](https://img.shields.io/badge/Live%20Preview-fleethud.ichimlabs.com-B4492B?style=flat-square)](https://fleethud.ichimlabs.com)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square)](apple/FleetHUDKit)
 [![Go 1.24](https://img.shields.io/badge/Go-1.24%20Zero--Dep-00ADD8?style=flat-square)](agent)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3F6212?style=flat-square)](LICENSE)
@@ -18,8 +18,8 @@ Running parallel Claude Code, Codex, or Gemini sessions across a MacBook, a Linu
 
 **FleetHUD** replaces heavy Grafana browser tabs with a tactile, light-by-default native instrument in your macOS menu bar and on your iPhone Lock Screen — backed by a read-only Go collector and an optional self-hostable Cloudflare Workers + D1 Cloud Sync Console.
 
-> **Try the live interactive cockpit:** [https://fleethud.iglustar.io](https://fleethud.iglustar.io)
-> Build your own fleet in the [playground](https://fleethud.iglustar.io/#playground), break it, then copy the Homebrew, Nix or SSH commands for the same machines.
+> **Try the live interactive cockpit:** [https://fleethud.ichimlabs.com](https://fleethud.ichimlabs.com)
+> Build your own fleet in the [playground](https://fleethud.ichimlabs.com/#playground), break it, then copy the Homebrew, Nix or SSH commands for the same machines.
 >
 > Also includes live scenario switching, the scrollable strip-chart night recorder, Light/Dark toggle, OpenAPI 3.1 (`/openapi.json`), and a live Streamable HTTP MCP endpoint (`POST /mcp`).
 
@@ -59,7 +59,7 @@ curl -s -H "Authorization: Bearer $FLEETHUD_AGENT_TOKEN" http://127.0.0.1:9420/v
 curl -s -H "Authorization: Bearer $FLEETHUD_AGENT_TOKEN" http://127.0.0.1:9420/v1/host | jq .
 ```
 
-Or install it. The [playground](https://fleethud.iglustar.io/#playground) writes these steps with your own machine names in them:
+Or install it. The [playground](https://fleethud.ichimlabs.com/#playground) writes these steps with your own machine names in them:
 
 ```bash
 # Homebrew, macOS or Linux. The formula lives in this repository.

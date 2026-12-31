@@ -16,7 +16,7 @@ The keywords leave out words from the name and subtitle, which Apple already sea
 | Bundle ID | `com.fleethud.app`, `com.fleethud.app.widget`, `com.fleethud.macos` |
 | Version | `0.3.0` |
 | Categories | Developer Tools / Utilities |
-| Website and support | https://fleethud.iglustar.io |
-| Privacy policy | https://fleethud.iglustar.io/privacy |
+| Website and support | https://fleethud.ichimlabs.com |
+| Privacy policy | https://fleethud.ichimlabs.com/privacy |
 | Privacy manifest | `apple/FleetHUDKit/Sources/FleetHUDKit/PrivacyInfo.xcprivacy` |
 | Account deletion | The apps need no account. The web console has Delete account. |

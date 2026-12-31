@@ -1,6 +1,6 @@
 class FleethudAgent < Formula
   desc "Read-only telemetry collector and fleet hub for FleetHUD"
-  homepage "https://fleethud.iglustar.io"
+  homepage "https://fleethud.ichimlabs.com"
   url "https://github.com/eschimos/fleethud.git",
       revision: "693826bea0174892c00e3cfd106f05330e854edb"
   version "0.3.0"

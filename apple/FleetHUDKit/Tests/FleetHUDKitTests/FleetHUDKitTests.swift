@@ -165,7 +165,7 @@ struct FleetHUDKitTests {
     func fleetStoreTokenLifecycle() {
         let memStore = InMemoryTokenStore()
         let store = FleetStore(initialSource: .demo(.healthy), tokenStore: memStore, defaults: nil)
-        store.collectorURLText = "https://fleethud.iglustar.io/api/fleet/snapshot"
+        store.collectorURLText = "https://fleethud.ichimlabs.com/api/fleet/snapshot"
         #expect(!store.hasStoredToken)
         #expect(store.currentBearerToken() == nil)
 
@@ -178,7 +178,7 @@ struct FleetHUDKitTests {
         #expect(!store.hasStoredToken)
         #expect(store.currentBearerToken() == nil)
 
-        store.collectorURLText = "https://fleethud.iglustar.io/api/fleet/snapshot"
+        store.collectorURLText = "https://fleethud.ichimlabs.com/api/fleet/snapshot"
         #expect(store.hasStoredToken)
         store.clearBearerToken()
         #expect(!store.hasStoredToken)
