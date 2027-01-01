@@ -7,17 +7,6 @@ struct FleetHUDiOSApp: App {
     @State private var pro = ProStore(app: "fleethud", productID: "com.fleethud.app.pro")
     @Environment(\.scenePhase) private var scenePhase
 
-    init() {
-        #if os(iOS)
-        let appearance = UITabBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(SiennaTheme.surface)
-        appearance.shadowColor = UIColor(SiennaTheme.hairline)
-        UITabBar.appearance().standardAppearance = appearance
-        UITabBar.appearance().scrollEdgeAppearance = appearance
-        #endif
-    }
-
     var body: some Scene {
         WindowGroup {
             FleetDashboardView(store: store, pro: pro)

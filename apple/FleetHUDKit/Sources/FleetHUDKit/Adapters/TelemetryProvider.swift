@@ -636,7 +636,7 @@ public struct MockFleetProvider: TelemetryProvider {
                                 name: "docker-prune.timer",
                                 manager: "systemd",
                                 state: "failed",
-                                detail: "Disk usage at 94% — build cache cleanup missed"
+                                detail: "Disk usage at 94%, build cache cleanup missed"
                             ),
                         ],
                         backup: BackupTelemetry(state: .stale, lastSuccessAt: now.addingTimeInterval(-172_800), target: "borg-nas"),

@@ -666,7 +666,7 @@ public struct FleetSnapshot: Codable, Sendable, Hashable {
                         id: "ram-crit-\(host.id)",
                         severity: .critical,
                         title: "\(host.name) RAM at \(Int(host.memoryPercent.rounded()))%",
-                        detail: String(format: "%.1f / %.0f GB used — OOM risk for active agent lanes", host.memoryUsedGB, host.memoryTotalGB),
+                        detail: String(format: "%.1f / %.0f GB used. Active lanes may run out of memory.", host.memoryUsedGB, host.memoryTotalGB),
                         sourceId: host.id
                     ))
                 } else if host.memoryPercent >= rules.ramWarningPercent {
@@ -683,7 +683,7 @@ public struct FleetSnapshot: Codable, Sendable, Hashable {
                         id: "disk-crit-\(host.id)",
                         severity: .critical,
                         title: "\(host.name) disk at \(Int(host.diskPercent.rounded()))%",
-                        detail: String(format: "%.0f / %.0f GB used — prune build caches", host.diskUsedGB, host.diskTotalGB),
+                        detail: String(format: "%.0f / %.0f GB used. Prune the build caches.", host.diskUsedGB, host.diskTotalGB),
                         sourceId: host.id
                     ))
                 } else if host.diskPercent >= rules.diskWarningPercent {
