@@ -144,7 +144,7 @@ public struct SiennaSurfaceModifier: ViewModifier {
     public let fill: Color
     public let borderColor: Color
 
-    public init(cornerRadius: CGFloat = 14, fill: Color = SiennaTheme.surface, borderColor: Color = SiennaTheme.hairline) {
+    public init(cornerRadius: CGFloat = 20, fill: Color = SiennaTheme.surface, borderColor: Color = SiennaTheme.hairline) {
         self.cornerRadius = cornerRadius
         self.fill = fill
         self.borderColor = borderColor
@@ -158,14 +158,14 @@ public struct SiennaSurfaceModifier: ViewModifier {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(borderColor, lineWidth: 1)
+                    .strokeBorder(borderColor, lineWidth: 0.5)
             )
     }
 }
 
 public extension View {
     func siennaCard(
-        cornerRadius: CGFloat = 14,
+        cornerRadius: CGFloat = 20,
         fill: Color = SiennaTheme.surface,
         borderColor: Color = SiennaTheme.hairline
     ) -> some View {

@@ -60,58 +60,58 @@ public struct HostDetailView: View {
 
     private var headerCard: some View {
         let severity = host.severity(rules: rules)
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 TelemetryLED(color: SiennaTheme.fill(for: severity), size: 9, pulse: host.reachability == .online)
                 Text(host.reachability.label)
-                    .font(.subheadline.weight(.bold))
+                    .font(.headline)
                     .foregroundStyle(SiennaTheme.color(for: severity))
                 Spacer()
                 Text("\(host.os) · \(host.arch)")
-                    .font(.caption.weight(.medium))
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkSecondary)
             }
 
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 10) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
                 statBlock(title: "Role", value: host.role)
                 statBlock(title: "Uptime", value: host.reachability == .offline ? "Offline" : host.formattedUptime)
-                statBlock(title: "Load 1m", value: host.reachability == .offline ? "—" : String(format: "%.2f", host.loadAverage1m))
+                statBlock(title: "Load 1m", value: host.reachability == .offline ? "Unknown" : String(format: "%.2f", host.loadAverage1m))
                 statBlock(title: "Last seen", value: host.lastSeenAt.formatted(.relative(presentation: .numeric)))
             }
         }
-        .padding(14)
+        .padding(16)
         .siennaCard()
     }
 
     private var offlineCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Host unreachable", systemImage: "wifi.exclamationmark")
-                .font(.subheadline.weight(.bold))
+                .font(.headline)
                 .foregroundStyle(SiennaTheme.crimson)
             Text(host.errorMessage ?? "FleetHUD could not reach the read-only telemetry collector on this host.")
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(SiennaTheme.inkBody)
             Text("Check Tailscale peer status and verify `fleethud-agent` is listening on port 9420.")
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(SiennaTheme.inkSecondary)
         }
-        .padding(14)
+        .padding(16)
         .siennaCard(fill: SiennaTheme.crimson.opacity(0.08), borderColor: SiennaTheme.crimson.opacity(0.35))
     }
 
     private var resourcesCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Text("System resources")
-                    .font(.subheadline.weight(.bold))
+                Text("Resources")
+                    .font(.headline)
                     .foregroundStyle(SiennaTheme.inkPrimary)
                 Spacer()
                 SparklineView(points: host.cpuHistory, tint: SiennaTheme.fill(for: host.severity(rules: rules)))
-                    .frame(width: 90, height: 24)
+                    .frame(width: 88, height: 24)
             }
 
             resourceRow(
-                title: "CPU utilization",
+                title: "CPU",
                 detail: "\(Int(host.cpuPercent.rounded()))%",
                 percent: host.cpuPercent,
                 tint: SiennaTheme.fill(for: rules.severity(forCPU: host.cpuPercent))
@@ -120,7 +120,7 @@ public struct HostDetailView: View {
                 title: "Memory",
                 detail: host.memoryTotalGB > 0
                     ? String(format: "%.1f / %.0f GB (%d%%)", host.memoryUsedGB, host.memoryTotalGB, Int(host.memoryPercent.rounded()))
-                    : "—",
+                    : "Unknown",
                 percent: host.memoryPercent,
                 tint: SiennaTheme.fill(for: rules.severity(forRAM: host.memoryPercent))
             )
@@ -136,7 +136,7 @@ public struct HostDetailView: View {
                 title: "Disk",
                 detail: host.diskTotalGB > 0
                     ? String(format: "%.0f / %.0f GB (%d%%)", host.diskUsedGB, host.diskTotalGB, Int(host.diskPercent.rounded()))
-                    : "—",
+                    : "Unknown",
                 percent: host.diskPercent,
                 tint: SiennaTheme.fill(for: rules.severity(forDisk: host.diskPercent))
             )
@@ -152,7 +152,7 @@ public struct HostDetailView: View {
                 )
             }
         }
-        .padding(14)
+        .padding(16)
         .siennaCard()
     }
 
@@ -168,81 +168,82 @@ public struct HostDetailView: View {
             return host.failedUnits.isEmpty ? SiennaTheme.sage : SiennaTheme.crimson
         }()
 
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Services & daemons")
-                    .font(.subheadline.weight(.bold))
+                Text("Services")
+                    .font(.headline)
                     .foregroundStyle(SiennaTheme.inkPrimary)
                 Spacer()
                 Text(statusText)
-                    .font(.caption.weight(.bold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(statusColor)
             }
 
             if host.reachability == .offline || host.unitsState == .unavailable {
                 Label("Unit health cannot be verified while this collector is unreachable or systemd is unavailable.", systemImage: "questionmark.circle")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkSecondary)
             } else if host.unitsState == .unsupported {
                 Label("Service unit inspection is not monitored on local Darwin telemetry.", systemImage: "info.circle")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkSecondary)
             } else if host.failedUnits.isEmpty {
                 Label("All monitored systemd units are healthy.", systemImage: "checkmark.seal.fill")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkSecondary)
             } else {
                 ForEach(host.failedUnits) { unit in
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 2) {
                         HStack {
                             Text(unit.name)
-                                .font(.caption.weight(.bold))
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(SiennaTheme.crimson)
                             Spacer()
                             Text(unit.manager)
-                                .font(.caption2.weight(.semibold))
+                                .font(.footnote)
                                 .foregroundStyle(SiennaTheme.inkSecondary)
                         }
                         Text(unit.detail)
-                            .font(.caption)
+                            .font(.subheadline)
                             .foregroundStyle(SiennaTheme.inkBody)
                     }
-                    .padding(10)
-                    .siennaCard(cornerRadius: 10, fill: SiennaTheme.surfacePure, borderColor: SiennaTheme.crimson.opacity(0.3))
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(SiennaTheme.crimson.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
             }
         }
-        .padding(14)
+        .padding(16)
         .siennaCard()
     }
 
     private var backupCard: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Backup freshness")
-                    .font(.subheadline.weight(.bold))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Backup")
+                    .font(.headline)
                     .foregroundStyle(SiennaTheme.inkPrimary)
                 Text("\(host.backup.target) · \(host.backup.ageDescription())")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkSecondary)
             }
             Spacer()
             Text(host.backup.state.label)
-                .font(.caption.weight(.bold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(
                     host.backup.state == .fresh ? SiennaTheme.sage :
                     host.backup.state == .stale ? SiennaTheme.amber :
                     host.backup.state == .failed ? SiennaTheme.crimson : SiennaTheme.inkSecondary
                 )
         }
-        .padding(14)
+        .padding(16)
         .siennaCard()
     }
 
     private var lanesSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("Active lanes on \(host.name)")
-                .font(.subheadline.weight(.bold))
+                .font(.headline)
                 .foregroundStyle(SiennaTheme.inkPrimary)
             ForEach(lanes) { lane in
                 AgentLaneRow(lane: lane, compact: false, onOpenT3: onOpenT3)
@@ -253,10 +254,10 @@ public struct HostDetailView: View {
     private func statBlock(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(SiennaTheme.inkSecondary)
             Text(value)
-                .font(.caption.weight(.semibold))
+                .font(.subheadline)
                 .monospacedDigit()
                 .foregroundStyle(SiennaTheme.inkPrimary)
         }
@@ -264,14 +265,14 @@ public struct HostDetailView: View {
     }
 
     private func resourceRow(title: String, detail: String, percent: Double, tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(title)
-                    .font(.caption.weight(.semibold))
+                    .font(.subheadline)
                     .foregroundStyle(SiennaTheme.inkBody)
                 Spacer()
                 Text(detail)
-                    .font(.caption.weight(.bold))
+                    .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(SiennaTheme.inkPrimary)
             }

@@ -135,17 +135,19 @@ public struct MetricMicroTile: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 4) {
                 Text(label)
-                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(SiennaTheme.inkSecondary)
                 Spacer(minLength: 2)
                 Text(value)
-                    .font(.caption.weight(.bold))
+                    .fontWeight(.semibold)
                     .monospacedDigit()
                     .foregroundStyle(SiennaTheme.inkPrimary)
             }
+            .font(.footnote)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             if let percent {
                 SegmentedMeterBar(percent: percent, segments: 10, tint: tint, height: 5, decorative: true)
             }
@@ -204,48 +206,48 @@ public struct HostInstrumentRow: View {
     public var body: some View {
         let severity = host.severity(rules: rules)
         Button(action: onSelect) {
-            VStack(alignment: .leading, spacing: 11) {
-                HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .center, spacing: 8) {
                     TelemetryLED(
                         color: SiennaTheme.fill(for: severity),
                         size: 8,
                         pulse: host.reachability == .online && severity == .healthy
                     )
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Text(host.name)
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(SiennaTheme.inkPrimary)
-                            Text(host.role)
-                                .font(.caption)
-                                .foregroundStyle(SiennaTheme.inkSecondary)
-                        }
-                        Text("\(host.os) · \(host.reachability == .offline ? "Unreachable" : "Up \(host.formattedUptime)")")
-                            .font(.caption2)
+                        Text(host.name)
+                            .font(.headline)
+                            .foregroundStyle(SiennaTheme.inkPrimary)
+                        Text("\(host.role) · \(host.reachability == .offline ? "Unreachable" : "Up \(host.formattedUptime)")")
+                            .font(.subheadline)
                             .monospacedDigit()
                             .foregroundStyle(host.reachability == .offline ? SiennaTheme.crimson : SiennaTheme.inkSecondary)
                     }
-                    Spacer()
+                    .lineLimit(1)
+                    Spacer(minLength: 8)
                     if host.reachability != .offline {
                         SparklineView(points: host.cpuHistory, tint: SiennaTheme.fill(for: severity))
-                            .frame(width: 58, height: 24)
+                            .frame(width: 56, height: 24)
                     } else {
                         Text("Offline")
-                            .font(.caption.weight(.bold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(SiennaTheme.crimson)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
-                            .background(SiennaTheme.crimson.opacity(0.12), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .background(SiennaTheme.crimson.opacity(0.12), in: Capsule())
                     }
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(SiennaTheme.inkSecondary)
+                        .accessibilityHidden(true)
                 }
 
                 if host.reachability == .offline {
                     Text(host.errorMessage ?? "Collector heartbeat timed out.")
-                        .font(.caption)
+                        .font(.subheadline)
                         .foregroundStyle(SiennaTheme.inkBody)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    HStack(spacing: 12) {
+                    HStack(spacing: 16) {
                         MetricMicroTile(
                             label: "CPU",
                             value: "\(Int(host.cpuPercent.rounded()))%",
@@ -267,44 +269,46 @@ public struct HostInstrumentRow: View {
                     }
                 }
 
-                HStack(spacing: 10) {
-                    Label(unitsLabel, systemImage: unitsIcon)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(unitsColor)
-
-                    Text("·")
-                        .foregroundStyle(SiennaTheme.hairline)
-
-                    Label("Backup \(host.backup.ageDescription())", systemImage: backupIcon)
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(
-                            host.backup.state == .fresh ? SiennaTheme.inkSecondary :
-                            host.backup.state == .stale ? SiennaTheme.amber :
-                            host.backup.state == .failed ? SiennaTheme.crimson : SiennaTheme.inkSecondary
-                        )
-
-                    Spacer()
-
-                    if host.activeLaneCount > 0 {
-                        Text("\(host.activeLaneCount) lane\(host.activeLaneCount == 1 ? "" : "s")")
-                            .font(.caption2.weight(.bold))
-                            .monospacedDigit()
-                            .foregroundStyle(SiennaTheme.accentText)
-                    }
-
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(SiennaTheme.inkSecondary)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { statusLabels }
+                    VStack(alignment: .leading, spacing: 4) { statusLabels }
                 }
+                .font(.footnote)
+                .labelStyle(TightLabelStyle())
             }
-            .padding(14)
+            .padding(16)
             .siennaCard(
-                cornerRadius: 16,
                 fill: SiennaTheme.surface,
                 borderColor: severity == .critical ? SiennaTheme.crimson.opacity(0.45) : SiennaTheme.hairline
             )
         }
         .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var statusLabels: some View {
+        Label(unitsLabel, systemImage: unitsIcon)
+            .foregroundStyle(unitsColor)
+        Label("Backup \(host.backup.ageDescription())", systemImage: backupIcon)
+            .foregroundStyle(
+                host.backup.state == .stale ? SiennaTheme.amber :
+                host.backup.state == .failed ? SiennaTheme.crimson : SiennaTheme.inkSecondary
+            )
+        if host.activeLaneCount > 0 {
+            Label("\(host.activeLaneCount) lane\(host.activeLaneCount == 1 ? "" : "s")", systemImage: "arrow.triangle.branch")
+                .monospacedDigit()
+                .foregroundStyle(SiennaTheme.accentText)
+        }
+    }
+}
+
+/// An icon that belongs to its text, without the wide gap of the system label.
+struct TightLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.icon
+            configuration.title.lineLimit(1)
+        }
     }
 }
 
@@ -319,19 +323,20 @@ public struct QuotaBurnCard: View {
 
     public var body: some View {
         let sev = quota.severity(rules: rules)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(quota.accountLabel)
-                        .font(.subheadline.weight(.bold))
+                        .font(.headline)
                         .foregroundStyle(SiennaTheme.inkPrimary)
                     Text("\(quota.planName) · \(quota.activeLanes) active lane\(quota.activeLanes == 1 ? "" : "s")")
-                        .font(.caption)
+                        .font(.subheadline)
+                        .monospacedDigit()
                         .foregroundStyle(SiennaTheme.inkSecondary)
                 }
                 Spacer()
                 Text("\(Int(quota.usedPercent.rounded()))%")
-                    .font(.title3.weight(.bold))
+                    .font(.title2.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(SiennaTheme.color(for: sev))
             }
@@ -346,21 +351,20 @@ public struct QuotaBurnCard: View {
 
             HStack {
                 Label("Resets in \(quota.resetCountdown())", systemImage: "clock")
-                    .font(.caption.weight(.medium))
-                    .monospacedDigit()
+                    .labelStyle(TightLabelStyle())
                     .foregroundStyle(SiennaTheme.inkBody)
                 Spacer()
                 if let runway = quota.estimatedRunwayHours {
-                    Text(String(format: "%.1fh runway @ %.0f%%/h", runway, quota.burnRatePerHour))
-                        .font(.caption)
-                        .monospacedDigit()
+                    Text(String(format: "%.1f h left at %.0f%%/h", runway, quota.burnRatePerHour))
                         .foregroundStyle(SiennaTheme.inkSecondary)
                 }
             }
+            .font(.footnote.monospacedDigit())
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
         }
-        .padding(14)
+        .padding(16)
         .siennaCard(
-            cornerRadius: 16,
             fill: SiennaTheme.surface,
             borderColor: sev == .critical ? SiennaTheme.crimson.opacity(0.45) : SiennaTheme.hairline
         )
@@ -379,7 +383,7 @@ public struct AgentLaneRow: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: compact ? 6 : 9) {
+        VStack(alignment: .leading, spacing: compact ? 6 : 12) {
             HStack(alignment: .center, spacing: 8) {
                 TelemetryLED(
                     color: SiennaTheme.fill(for: lane.severity),
@@ -389,11 +393,11 @@ public struct AgentLaneRow: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(lane.title)
-                        .font(compact ? .caption.weight(.bold) : .subheadline.weight(.bold))
+                        .font(compact ? .caption.weight(.bold) : .headline)
                         .foregroundStyle(SiennaTheme.inkPrimary)
                         .lineLimit(compact ? 1 : 2)
                     Text(lane.contextLine)
-                        .font(.caption2)
+                        .font(compact ? .caption2 : .subheadline)
                         .foregroundStyle(SiennaTheme.inkSecondary)
                         .lineLimit(1)
                 }
@@ -406,29 +410,27 @@ public struct AgentLaneRow: View {
                         onOpenT3(lane)
                     } label: {
                         HStack(spacing: 4) {
-                            Text("Open T3")
-                                .font(.caption2.weight(.bold))
+                            Text("Open")
                             Image(systemName: "arrow.up.right")
-                                .font(.caption2.weight(.bold))
                         }
-                        .foregroundStyle(SiennaTheme.inkPrimary)
-                        .padding(.horizontal, 10)
-                        .frame(minHeight: compact ? 28 : 40)
-                        .siennaCard(cornerRadius: 8, fill: SiennaTheme.surfacePure, borderColor: SiennaTheme.hairline)
+                        .font(compact ? .caption2.weight(.semibold) : .subheadline.weight(.semibold))
+                        .foregroundStyle(SiennaTheme.accentText)
+                        .padding(.horizontal, compact ? 10 : 16)
+                        .frame(minHeight: compact ? 28 : 44)
+                        .background(SiennaTheme.accent.opacity(0.12), in: Capsule())
+                        .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Open \(lane.title) in T3 Code")
                 }
             }
 
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 Text(lane.state.label)
-                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(SiennaTheme.inkBody)
 
                 if let pr = lane.prNumber {
-                    Text("PR #\(pr)")
-                        .font(.caption2.weight(.bold))
+                    Text("PR #\(String(pr))")
                         .monospacedDigit()
                         .foregroundStyle(SiennaTheme.inkPrimary)
                 }
@@ -439,22 +441,25 @@ public struct AgentLaneRow: View {
                         Circle()
                             .fill(SiennaTheme.color(for: lane.prCheckState))
                             .frame(width: 6, height: 6)
+                            .accessibilityHidden(true)
                         Text(lane.prCheckState.label)
-                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(SiennaTheme.color(for: lane.prCheckState))
                     }
                 }
 
-                Spacer()
+                Spacer(minLength: 0)
 
                 Text(lane.updatedAt.formatted(.relative(presentation: .named)))
-                    .font(.caption2)
+                    .monospacedDigit()
                     .foregroundStyle(SiennaTheme.inkSecondary)
             }
+            .font(compact ? .caption2 : .footnote)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
         }
-        .padding(compact ? 10 : 13)
+        .padding(compact ? 12 : 16)
         .siennaCard(
-            cornerRadius: compact ? 12 : 15,
+            cornerRadius: compact ? 12 : 20,
             fill: compact ? SiennaTheme.surfacePure : SiennaTheme.surface,
             borderColor: lane.severity == .critical ? SiennaTheme.crimson.opacity(0.45) : SiennaTheme.hairline
         )
@@ -473,7 +478,7 @@ public struct AlertBannerCard: View {
 
     public var body: some View {
         if let first = alerts.first {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
                 Button {
                     if alerts.count > 1 {
                         withAnimation(.easeOut(duration: 0.18)) {
@@ -483,56 +488,61 @@ public struct AlertBannerCard: View {
                         onSelectAlert?(first)
                     }
                 } label: {
-                    HStack(alignment: .top, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Image(systemName: first.severity == .critical ? "exclamationmark.octagon.fill" : "exclamationmark.triangle.fill")
                             .font(.subheadline)
                             .foregroundStyle(SiennaTheme.color(for: first.severity))
-                            .padding(.top, 1)
+                            .accessibilityHidden(true)
 
                         VStack(alignment: .leading, spacing: 2) {
-                            HStack {
+                            HStack(alignment: .firstTextBaseline) {
                                 Text(first.title)
-                                    .font(.caption.weight(.bold))
+                                    .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(SiennaTheme.inkPrimary)
                                 if alerts.count > 1 {
-                                    Text(expanded ? "Hide" : "+\(alerts.count - 1) more")
-                                        .font(.caption2.weight(.semibold))
+                                    Spacer(minLength: 8)
+                                    Text(expanded ? "Hide" : "\(alerts.count - 1) more")
+                                        .font(.footnote.weight(.semibold))
+                                        .monospacedDigit()
                                         .foregroundStyle(SiennaTheme.color(for: first.severity))
                                 }
                             }
                             Text(first.detail)
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(SiennaTheme.inkBody)
                                 .lineLimit(expanded ? 4 : 2)
                         }
-                        Spacer(minLength: 4)
+                        Spacer(minLength: 0)
                     }
+                    .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
 
                 if expanded && alerts.count > 1 {
                     Divider().overlay(SiennaTheme.hairline)
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 4) {
                         ForEach(alerts.dropFirst()) { alert in
                             Button {
                                 onSelectAlert?(alert)
                             } label: {
-                                HStack(alignment: .top, spacing: 8) {
+                                HStack(alignment: .firstTextBaseline, spacing: 12) {
                                     Circle()
                                         .fill(SiennaTheme.fill(for: alert.severity))
-                                        .frame(width: 6, height: 6)
-                                        .padding(.top, 4)
-                                    VStack(alignment: .leading, spacing: 1) {
+                                        .frame(width: 8, height: 8)
+                                        .frame(width: 16)
+                                        .accessibilityHidden(true)
+                                    VStack(alignment: .leading, spacing: 2) {
                                         Text(alert.title)
-                                            .font(.caption.weight(.semibold))
+                                            .font(.subheadline.weight(.semibold))
                                             .foregroundStyle(SiennaTheme.inkPrimary)
                                         Text(alert.detail)
-                                            .font(.caption2)
+                                            .font(.footnote)
                                             .foregroundStyle(SiennaTheme.inkSecondary)
                                     }
-                                    Spacer()
+                                    Spacer(minLength: 0)
                                 }
+                                .frame(minHeight: 44)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -540,9 +550,9 @@ public struct AlertBannerCard: View {
                     }
                 }
             }
-            .padding(12)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
             .siennaCard(
-                cornerRadius: 14,
                 fill: SiennaTheme.color(for: first.severity).opacity(0.10),
                 borderColor: SiennaTheme.color(for: first.severity).opacity(0.35)
             )
