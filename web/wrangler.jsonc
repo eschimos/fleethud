@@ -20,6 +20,7 @@
   ],
   "vars": {
     "APP_URL": "https://fleethud.ichimlabs.com",
+    "MAIL_RELAY_URL": "https://mail.moversclan.com/send",
     "EMAIL_FROM": "hello@ichimlabs.com",
     "EMAIL_FROM_NAME": "FleetHUD"
   },
